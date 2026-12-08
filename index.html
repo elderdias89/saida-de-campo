@@ -221,7 +221,10 @@ document.querySelectorAll('.citacao').forEach(b=>b.onclick=async(e)=>{e.preventD
  const tema=b.closest('details.tema');const titulo=tema.querySelector('summary').textContent;
  const considerar=tema.querySelector('.considerar').innerText;
    document.getElementById('popup-link').href=b.dataset.url;
- document.getElementById('popup-link-pt').href='https://wol.jw.org/pt/wol/b/r5/lp-t/nwtsty/'+b.dataset.livro+'/'+b.dataset.cap+'#study=discover&v='+b.dataset.livro+':'+b.dataset.cap+':'+b.dataset.vers;
+ const slugs={19:'salmos',20:'proverbios',23:'isaias',24:'jeremias',26:'ezequiel',42:'lucas',44:'atos',45:'romanos',46:'1-corintios',48:'galatas',50:'filipenses',51:'colossenses',52:'1-tessalonicenses',56:'tito',58:'hebreus',60:'1-pedro'};
+ const livro=parseInt(b.dataset.livro),cap=parseInt(b.dataset.cap),vers=parseInt(b.dataset.vers);
+ const ancora='v'+String(livro).padStart(2,'0')+String(cap).padStart(3,'0')+String(vers).padStart(3,'0');
+ document.getElementById('popup-link-pt').href='https://www.jw.org/pt/biblioteca/biblia/nwt/livros/'+(slugs[livro]||'')+'/'+cap+'/#'+ancora;
  const caixa=document.getElementById('popup-video');caixa.innerHTML='<p class="fonte">Carregando vídeo do capítulo em LSB…</p>';
  popup.showModal();
  try{
