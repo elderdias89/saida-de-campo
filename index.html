@@ -235,7 +235,7 @@ document.querySelectorAll('.citacao').forEach(b=>b.onclick=async(e)=>{e.preventD
   let mk=null;try{mk=marcadores.find(m=>(m.verseNumber||m.verse||m.verse_number)==vers)||marcadores[vers-1];
   if(mk){const inicio=segundos(mk.startTime||mk.start||mk.time||0);
    video.addEventListener('loadedmetadata',()=>{video.currentTime=inicio;},{once:true});
-   const nota=document.createElement('p');nota.className='fonte';nota.textContent='Vídeo posicionado na marcação do versículo '+vers+'.';caixa.appendChild(nota);}}catch(_){}
+   }}catch(_){}
  }catch(e){caixa.innerHTML='<p class="fonte">Não consegui carregar o vídeo aqui — use o botão abaixo para abrir na wol em LSB.</p>';}
 });
 popup.querySelector('.fechar').onclick=()=>{popup.close();document.getElementById('popup-video').innerHTML='';};
