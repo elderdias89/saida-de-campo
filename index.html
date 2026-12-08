@@ -217,7 +217,7 @@ document.getElementById('fonte-mais').onclick=()=>{fonte=Math.min(21,fonte+1);ap
 const popup=document.getElementById('popup');
 document.querySelectorAll('.ver-texto').forEach(b=>b.onclick=async()=>{
  const tema=b.closest('details.tema');const titulo=tema.querySelector('summary').textContent;
- const considerar=tema.querySelector('.considerar').textContent;
+ const considerar=tema.querySelector('.considerar').innerText;
  document.getElementById('popup-titulo').textContent=titulo;
  document.getElementById('popup-ponto').textContent=considerar;
  document.getElementById('popup-link').href=b.dataset.url;
