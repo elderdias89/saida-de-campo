@@ -231,12 +231,12 @@ document.querySelectorAll('.citacao').forEach(b=>b.onclick=async(e)=>{e.preventD
   const arquivos=j.files.LSB.MP4;const v=arquivos.find(a=>a.label==='720p')||arquivos[0];
   caixa.innerHTML='<video controls playsinline src="'+v.file.url+'"></video>';
   const video=caixa.querySelector('video');const vers=parseInt(b.dataset.vers);
-  const marcadores=v.markers||[];
+  let marcadores=v.markers||[];if(!Array.isArray(marcadores))marcadores=Object.values(marcadores);
   function segundos(t){if(typeof t==='number')return t;const p=String(t).split(':').map(Number);return p.reduce((a,x)=>a*60+x,0);}
-  const mk=marcadores.find(m=>(m.verseNumber||m.verse||m.verse_number)==vers)||marcadores[vers-1];
+  let mk=null;try{mk=marcadores.find(m=>(m.verseNumber||m.verse||m.verse_number)==vers)||marcadores[vers-1];
   if(mk){const inicio=segundos(mk.startTime||mk.start||mk.time||0);
    video.addEventListener('loadedmetadata',()=>{video.currentTime=inicio;},{once:true});
-   const nota=document.createElement('p');nota.className='fonte';nota.textContent='Vídeo posicionado na marcação do versículo '+vers+'.';caixa.appendChild(nota);}
+   const nota=document.createElement('p');nota.className='fonte';nota.textContent='Vídeo posicionado na marcação do versículo '+vers+'.';caixa.appendChild(nota);}}catch(_){}
  }catch(e){caixa.innerHTML='<p class="fonte">Não consegui carregar o vídeo aqui — use o botão abaixo para abrir na wol em LSB.</p>';}
 });
 popup.querySelector('.fechar').onclick=()=>{popup.close();document.getElementById('popup-video').innerHTML='';};
