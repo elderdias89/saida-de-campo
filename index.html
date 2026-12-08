@@ -195,7 +195,7 @@ dialog#popup::backdrop{background:rgba(20,16,10,.55)}
 <p><strong>Pergunta:</strong> Como discernir progresso e encerrar com bondade?</p><p><strong>Aplicação prática:</strong> Usar bem o tempo sem fechar a porta para o futuro.</p>
 <p class="fonte"><strong>Fonte:</strong> jw.org em LSB, Como Ser um Publicador Melhor.</p></div></details></section></div>
 <details class="info"><summary><strong>Vídeos curtos em LSB para a reunião (10)</strong></summary><div class="corpo"><ul><li><a href="https://www.jw.org/bzs/biblioteca/videos/#bzs/mediaitems/VODSampleConversations/pub-mwbv_201809_7_VIDEO" target="_blank" rel="noopener">Inicie conversas — Vídeo 3 (LSB)</a> — 1:23 · Modelo curto de início de conversa</li><li><a href="https://www.jw.org/bzs/biblioteca/videos/#bzs/mediaitems/VODSampleConversations/pub-mwbv_201809_6_VIDEO" target="_blank" rel="noopener">Inicie conversas — Vídeo 2 (LSB)</a> — 1:20 · Modelo curto de início de conversa</li><li><a href="https://www.jw.org/bzs/biblioteca/videos/#bzs/mediaitems/VODSampleConversations/pub-mwbv_201811_3_VIDEO" target="_blank" rel="noopener">Segunda revisita (Atos 24:15) (LSB)</a> — 1:37 · Treinar a segunda revisita</li><li><a href="https://www.jw.org/bzs/biblioteca/videos/#bzs/mediaitems/VODMinistryImproveSkills/pub-mwbv_202103_5_VIDEO" target="_blank" rel="noopener">Use o poder da Palavra de Deus (LSB)</a> — 1:59 · Deixar a Bíblia falar</li><li><a href="https://www.jw.org/bzs/biblioteca/videos/#bzs/mediaitems/VODMinistryImproveSkills/pub-mwbv_202107_4_VIDEO" target="_blank" rel="noopener">Toque o coração (LSB)</a> — 2:08 · Falar ao coração</li><li><a href="https://www.jw.org/bzs/biblioteca/videos/#bzs/mediaitems/VODMinistryImproveSkills/pub-mwbv_202401_2_VIDEO" target="_blank" rel="noopener">Tome a Iniciativa (LSB)</a> — 2:09 · Não deixar a oportunidade passar</li><li><a href="https://www.jw.org/bzs/biblioteca/videos/#bzs/mediaitems/VODMinistryTools/pub-whbs_1_VIDEO" target="_blank" rel="noopener">Como é um estudo bíblico? (LSB)</a> — 2:13 · Explicar como é o estudo</li><li><a href="https://www.jw.org/bzs/biblioteca/videos/#bzs/mediaitems/VODSampleConversations/pub-mwbv_201809_5_VIDEO" target="_blank" rel="noopener">Inicie conversas — Vídeo 1 (LSB)</a> — 2:27 · Modelo de início de conversa</li><li><a href="https://www.jw.org/bzs/biblioteca/videos/#bzs/mediaitems/VODMinistryTools/pub-lffv_1_VIDEO" target="_blank" rel="noopener">Bem-Vindo ao seu curso da Bíblia (LSB)</a> — 2:45 · Apresentar o curso da Bíblia</li><li><a href="https://www.jw.org/bzs/biblioteca/videos/#bzs/mediaitems/VODMinistryImproveSkills/pub-mwbv_201711_4_VIDEO" target="_blank" rel="noopener">Como fazer um revisita (LSB)</a> — 6:06 · Modelo de revisita (ocupa a reunião toda; use trecho)</li></ul></div></details>
-<dialog id="popup"><button class="fechar" aria-label="Fechar">×</button><h3 id="popup-titulo"></h3><p id="popup-ponto" class="fonte"></p><div id="popup-video"></div><div class="acoes-popup"><a class="btn" id="popup-link" target="_blank" rel="noopener">Abrir na wol em LSB</a></div></dialog><dialog id="popup"><button class="fechar" aria-label="Fechar">×</button><h3 id="popup-titulo"></h3><p id="popup-ponto" class="fonte"></p><div id="popup-video"></div><div class="acoes-popup"><a class="btn" id="popup-link" target="_blank" rel="noopener">Abrir na wol em LSB</a></div></dialog></main>
+<dialog id="popup"><button class="fechar" aria-label="Fechar">×</button><h3 id="popup-titulo"></h3><p id="popup-ponto" class="fonte"></p><div id="popup-video"></div><div class="acoes-popup"><a class="btn" id="popup-link" target="_blank" rel="noopener">Abrir na wol em LSB</a></div></dialog></main>
 <script>
 const busca=document.getElementById('busca');let filtro='';
 function aplicar(){const q=busca.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -214,24 +214,6 @@ function aplicarFonte(){raiz.style.setProperty('--fonte',fonte+'px');localStorag
 aplicarFonte();
 document.getElementById('fonte-menos').onclick=()=>{fonte=Math.max(14,fonte-1);aplicarFonte();};
 document.getElementById('fonte-mais').onclick=()=>{fonte=Math.min(21,fonte+1);aplicarFonte();};
-const popup=document.getElementById('popup');
-document.querySelectorAll('.ver-texto').forEach(b=>b.onclick=async()=>{
- const tema=b.closest('details.tema');const titulo=tema.querySelector('summary').textContent;
- const considerar=tema.querySelector('.considerar').textContent;
- document.getElementById('popup-titulo').textContent=titulo;
- document.getElementById('popup-ponto').textContent=considerar;
- document.getElementById('popup-link').href=b.dataset.url;
- const caixa=document.getElementById('popup-video');caixa.innerHTML='<p class="fonte">Carregando vídeo do capítulo em LSB…</p>';
- popup.showModal();
- try{
-  const api='https://b.jw-cdn.org/apis/pub-media/GETPUBMEDIALINKS?output=json&pub=nwt&fileformat=MP4&alllangs=0&langwritten=LSB&txtCMSLang=LSB&booknum='+b.dataset.livro+'&chapter='+b.dataset.cap;
-  const r=await fetch(api);const j=await r.json();
-  const arquivos=j.files.LSB.MP4;const v=arquivos.find(a=>a.label==='720p')||arquivos[0];
-  caixa.innerHTML='<video controls playsinline src="'+v.file.url+'"></video>';
- }catch(e){caixa.innerHTML='<p class="fonte">Não consegui carregar o vídeo aqui — use o botão abaixo para abrir na wol em LSB.</p>';}
-});
-popup.querySelector('.fechar').onclick=()=>{popup.close();document.getElementById('popup-video').innerHTML='';};
-popup.addEventListener('click',e=>{if(e.target===popup){popup.close();document.getElementById('popup-video').innerHTML='';}});
 const popup=document.getElementById('popup');
 document.querySelectorAll('.ver-texto').forEach(b=>b.onclick=async()=>{
  const tema=b.closest('details.tema');const titulo=tema.querySelector('summary').textContent;
