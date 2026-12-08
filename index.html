@@ -228,10 +228,10 @@ document.querySelectorAll('.citacao').forEach(b=>b.onclick=async(e)=>{e.preventD
  try{
   const api='https://b.jw-cdn.org/apis/pub-media/GETPUBMEDIALINKS?output=json&pub=nwt&fileformat=MP4&alllangs=0&langwritten=LSB&txtCMSLang=LSB&booknum='+b.dataset.livro+'&chapter='+b.dataset.cap;
   const r=await fetch(api);const j=await r.json();
-  const arquivos=j.files.LSB.MP4;const v=arquivos.find(a=>a.label==='720p')||arquivos[0];
+  const arquivos=j.files.LSB.MP4;const cap=parseInt(b.dataset.cap);const v=arquivos.find(a=>a.label==='720p'&&a.track===cap)||arquivos.find(a=>a.track===cap)||arquivos[0];
   caixa.innerHTML='<video controls playsinline src="'+v.file.url+'"></video>';
   const video=caixa.querySelector('video');const vers=parseInt(b.dataset.vers);
-  let marcadores=v.markers||[];if(!Array.isArray(marcadores))marcadores=Object.values(marcadores);
+  let marcadores=(v.markers&&v.markers.markers)||[];
   function segundos(t){if(typeof t==='number')return t;const p=String(t).split(':').map(Number);return p.reduce((a,x)=>a*60+x,0);}
   let mk=null;try{mk=marcadores.find(m=>(m.verseNumber||m.verse||m.verse_number)==vers)||marcadores[vers-1];
   if(mk){const inicio=segundos(mk.startTime||mk.start||mk.time||0);
